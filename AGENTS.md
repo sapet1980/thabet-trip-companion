@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Transport application
+- Keep the public workspace demonstrative and separate from authenticated account data so sample bookings cannot become financial records.
+- Load actual company data through authenticated server functions and RLS; company permissions must never depend on browser state.
+- Separate booking status from payment status and serialize final seat approvals in the database to prevent double bookings.
+- Store roles in user_roles, and grant the owner role only after verifying the designated email through the Auth server.
+- Keep transport feature logic under src/features/transport and share the semantic styling in src/styles.css to keep Arabic screens consistent.

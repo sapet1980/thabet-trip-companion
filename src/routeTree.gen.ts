@@ -10,33 +10,291 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AccountsRouteImport } from './routes/accounts'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BookingsRouteImport } from './routes/bookings'
+import { Route as CompaniesRouteImport } from './routes/companies'
+import { Route as FleetRouteImport } from './routes/fleet'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TripsRouteImport } from './routes/trips'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedManageAccountsRouteImport } from './routes/_authenticated/manage/accounts'
+import { Route as AuthenticatedManageBookingsRouteImport } from './routes/_authenticated/manage/bookings'
+import { Route as AuthenticatedManageCompaniesRouteImport } from './routes/_authenticated/manage/companies'
+import { Route as AuthenticatedManageFleetRouteImport } from './routes/_authenticated/manage/fleet'
+import { Route as AuthenticatedManageNotificationsRouteImport } from './routes/_authenticated/manage/notifications'
+import { Route as AuthenticatedManageReportsRouteImport } from './routes/_authenticated/manage/reports'
+import { Route as AuthenticatedManageSettingsRouteImport } from './routes/_authenticated/manage/settings'
+import { Route as AuthenticatedManageTripsRouteImport } from './routes/_authenticated/manage/trips'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountsRoute = AccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingsRoute = BookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompaniesRoute = CompaniesRouteImport.update({
+  id: '/companies',
+  path: '/companies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FleetRoute = FleetRouteImport.update({
+  id: '/fleet',
+  path: '/fleet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripsRoute = TripsRouteImport.update({
+  id: '/trips',
+  path: '/trips',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedManageAccountsRoute =
+  AuthenticatedManageAccountsRouteImport.update({
+    id: '/manage/accounts',
+    path: '/manage/accounts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageBookingsRoute =
+  AuthenticatedManageBookingsRouteImport.update({
+    id: '/manage/bookings',
+    path: '/manage/bookings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageCompaniesRoute =
+  AuthenticatedManageCompaniesRouteImport.update({
+    id: '/manage/companies',
+    path: '/manage/companies',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageFleetRoute =
+  AuthenticatedManageFleetRouteImport.update({
+    id: '/manage/fleet',
+    path: '/manage/fleet',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageNotificationsRoute =
+  AuthenticatedManageNotificationsRouteImport.update({
+    id: '/manage/notifications',
+    path: '/manage/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageReportsRoute =
+  AuthenticatedManageReportsRouteImport.update({
+    id: '/manage/reports',
+    path: '/manage/reports',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageSettingsRoute =
+  AuthenticatedManageSettingsRouteImport.update({
+    id: '/manage/settings',
+    path: '/manage/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageTripsRoute =
+  AuthenticatedManageTripsRouteImport.update({
+    id: '/manage/trips',
+    path: '/manage/trips',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accounts': typeof AccountsRoute
+  '/auth': typeof AuthRoute
+  '/bookings': typeof BookingsRoute
+  '/companies': typeof CompaniesRoute
+  '/fleet': typeof FleetRoute
+  '/notifications': typeof NotificationsRoute
+  '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRoute
+  '/trips': typeof TripsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/manage/accounts': typeof AuthenticatedManageAccountsRoute
+  '/manage/bookings': typeof AuthenticatedManageBookingsRoute
+  '/manage/companies': typeof AuthenticatedManageCompaniesRoute
+  '/manage/fleet': typeof AuthenticatedManageFleetRoute
+  '/manage/notifications': typeof AuthenticatedManageNotificationsRoute
+  '/manage/reports': typeof AuthenticatedManageReportsRoute
+  '/manage/settings': typeof AuthenticatedManageSettingsRoute
+  '/manage/trips': typeof AuthenticatedManageTripsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accounts': typeof AccountsRoute
+  '/auth': typeof AuthRoute
+  '/bookings': typeof BookingsRoute
+  '/companies': typeof CompaniesRoute
+  '/fleet': typeof FleetRoute
+  '/notifications': typeof NotificationsRoute
+  '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRoute
+  '/trips': typeof TripsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/manage/accounts': typeof AuthenticatedManageAccountsRoute
+  '/manage/bookings': typeof AuthenticatedManageBookingsRoute
+  '/manage/companies': typeof AuthenticatedManageCompaniesRoute
+  '/manage/fleet': typeof AuthenticatedManageFleetRoute
+  '/manage/notifications': typeof AuthenticatedManageNotificationsRoute
+  '/manage/reports': typeof AuthenticatedManageReportsRoute
+  '/manage/settings': typeof AuthenticatedManageSettingsRoute
+  '/manage/trips': typeof AuthenticatedManageTripsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/accounts': typeof AccountsRoute
+  '/auth': typeof AuthRoute
+  '/bookings': typeof BookingsRoute
+  '/companies': typeof CompaniesRoute
+  '/fleet': typeof FleetRoute
+  '/notifications': typeof NotificationsRoute
+  '/reports': typeof ReportsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRoute
+  '/trips': typeof TripsRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/manage/accounts': typeof AuthenticatedManageAccountsRoute
+  '/_authenticated/manage/bookings': typeof AuthenticatedManageBookingsRoute
+  '/_authenticated/manage/companies': typeof AuthenticatedManageCompaniesRoute
+  '/_authenticated/manage/fleet': typeof AuthenticatedManageFleetRoute
+  '/_authenticated/manage/notifications': typeof AuthenticatedManageNotificationsRoute
+  '/_authenticated/manage/reports': typeof AuthenticatedManageReportsRoute
+  '/_authenticated/manage/settings': typeof AuthenticatedManageSettingsRoute
+  '/_authenticated/manage/trips': typeof AuthenticatedManageTripsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accounts'
+    | '/auth'
+    | '/bookings'
+    | '/companies'
+    | '/fleet'
+    | '/notifications'
+    | '/reports'
+    | '/reset-password'
+    | '/settings'
+    | '/trips'
+    | '/dashboard'
+    | '/manage/accounts'
+    | '/manage/bookings'
+    | '/manage/companies'
+    | '/manage/fleet'
+    | '/manage/notifications'
+    | '/manage/reports'
+    | '/manage/settings'
+    | '/manage/trips'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accounts'
+    | '/auth'
+    | '/bookings'
+    | '/companies'
+    | '/fleet'
+    | '/notifications'
+    | '/reports'
+    | '/reset-password'
+    | '/settings'
+    | '/trips'
+    | '/dashboard'
+    | '/manage/accounts'
+    | '/manage/bookings'
+    | '/manage/companies'
+    | '/manage/fleet'
+    | '/manage/notifications'
+    | '/manage/reports'
+    | '/manage/settings'
+    | '/manage/trips'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/accounts'
+    | '/auth'
+    | '/bookings'
+    | '/companies'
+    | '/fleet'
+    | '/notifications'
+    | '/reports'
+    | '/reset-password'
+    | '/settings'
+    | '/trips'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/manage/accounts'
+    | '/_authenticated/manage/bookings'
+    | '/_authenticated/manage/companies'
+    | '/_authenticated/manage/fleet'
+    | '/_authenticated/manage/notifications'
+    | '/_authenticated/manage/reports'
+    | '/_authenticated/manage/settings'
+    | '/_authenticated/manage/trips'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AccountsRoute: typeof AccountsRoute
+  AuthRoute: typeof AuthRoute
+  BookingsRoute: typeof BookingsRoute
+  CompaniesRoute: typeof CompaniesRoute
+  FleetRoute: typeof FleetRoute
+  NotificationsRoute: typeof NotificationsRoute
+  ReportsRoute: typeof ReportsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SettingsRoute: typeof SettingsRoute
+  TripsRoute: typeof TripsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +306,189 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounts': {
+      id: '/accounts'
+      path: '/accounts'
+      fullPath: '/accounts'
+      preLoaderRoute: typeof AccountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookings': {
+      id: '/bookings'
+      path: '/bookings'
+      fullPath: '/bookings'
+      preLoaderRoute: typeof BookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/companies': {
+      id: '/companies'
+      path: '/companies'
+      fullPath: '/companies'
+      preLoaderRoute: typeof CompaniesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fleet': {
+      id: '/fleet'
+      path: '/fleet'
+      fullPath: '/fleet'
+      preLoaderRoute: typeof FleetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trips': {
+      id: '/trips'
+      path: '/trips'
+      fullPath: '/trips'
+      preLoaderRoute: typeof TripsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/accounts': {
+      id: '/_authenticated/manage/accounts'
+      path: '/manage/accounts'
+      fullPath: '/manage/accounts'
+      preLoaderRoute: typeof AuthenticatedManageAccountsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/bookings': {
+      id: '/_authenticated/manage/bookings'
+      path: '/manage/bookings'
+      fullPath: '/manage/bookings'
+      preLoaderRoute: typeof AuthenticatedManageBookingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/companies': {
+      id: '/_authenticated/manage/companies'
+      path: '/manage/companies'
+      fullPath: '/manage/companies'
+      preLoaderRoute: typeof AuthenticatedManageCompaniesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/fleet': {
+      id: '/_authenticated/manage/fleet'
+      path: '/manage/fleet'
+      fullPath: '/manage/fleet'
+      preLoaderRoute: typeof AuthenticatedManageFleetRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/notifications': {
+      id: '/_authenticated/manage/notifications'
+      path: '/manage/notifications'
+      fullPath: '/manage/notifications'
+      preLoaderRoute: typeof AuthenticatedManageNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/reports': {
+      id: '/_authenticated/manage/reports'
+      path: '/manage/reports'
+      fullPath: '/manage/reports'
+      preLoaderRoute: typeof AuthenticatedManageReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/settings': {
+      id: '/_authenticated/manage/settings'
+      path: '/manage/settings'
+      fullPath: '/manage/settings'
+      preLoaderRoute: typeof AuthenticatedManageSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/trips': {
+      id: '/_authenticated/manage/trips'
+      path: '/manage/trips'
+      fullPath: '/manage/trips'
+      preLoaderRoute: typeof AuthenticatedManageTripsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedManageAccountsRoute: typeof AuthenticatedManageAccountsRoute
+  AuthenticatedManageBookingsRoute: typeof AuthenticatedManageBookingsRoute
+  AuthenticatedManageCompaniesRoute: typeof AuthenticatedManageCompaniesRoute
+  AuthenticatedManageFleetRoute: typeof AuthenticatedManageFleetRoute
+  AuthenticatedManageNotificationsRoute: typeof AuthenticatedManageNotificationsRoute
+  AuthenticatedManageReportsRoute: typeof AuthenticatedManageReportsRoute
+  AuthenticatedManageSettingsRoute: typeof AuthenticatedManageSettingsRoute
+  AuthenticatedManageTripsRoute: typeof AuthenticatedManageTripsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedManageAccountsRoute: AuthenticatedManageAccountsRoute,
+  AuthenticatedManageBookingsRoute: AuthenticatedManageBookingsRoute,
+  AuthenticatedManageCompaniesRoute: AuthenticatedManageCompaniesRoute,
+  AuthenticatedManageFleetRoute: AuthenticatedManageFleetRoute,
+  AuthenticatedManageNotificationsRoute: AuthenticatedManageNotificationsRoute,
+  AuthenticatedManageReportsRoute: AuthenticatedManageReportsRoute,
+  AuthenticatedManageSettingsRoute: AuthenticatedManageSettingsRoute,
+  AuthenticatedManageTripsRoute: AuthenticatedManageTripsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AccountsRoute: AccountsRoute,
+  AuthRoute: AuthRoute,
+  BookingsRoute: BookingsRoute,
+  CompaniesRoute: CompaniesRoute,
+  FleetRoute: FleetRoute,
+  NotificationsRoute: NotificationsRoute,
+  ReportsRoute: ReportsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SettingsRoute: SettingsRoute,
+  TripsRoute: TripsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
