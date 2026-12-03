@@ -8,6 +8,13 @@
       "when": 1796227399712,
       "tag": "0000_transport_accounts_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796270692567,
+      "tag": "0001_harden_transport_account_access",
+      "breakpoints": true
     }
   ]
 }

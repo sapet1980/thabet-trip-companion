@@ -179,7 +179,12 @@ button,a,input,select {font-family:inherit;}
 .sidebar {background:var(--nav); color:var(--nav-foreground); padding:30px 18px 20px; display:flex; flex-direction:column; position:fixed; right:0; top:0; bottom:0; width:232px; z-index:30;}
 .brand {display:flex; align-items:center; gap:12px; padding:0 12px 29px; border-bottom:1px solid color-mix(in oklch,var(--nav-foreground) 13%,transparent);}
 .brand-symbol {background:var(--primary); color:var(--primary-foreground); width:43px;height:43px;display:grid;place-items:center;border-radius:10px;}
-.brand h1{font-size:28px;font-weight:700;line-height:1.1;} .brand p{font-size:11px;opacity:.65;margin-top:6px;}
+.brand h1{font-size:17px;font-weight:700;line-height:1.35;} .brand p{font-size:11px;opacity:.65;margin-top:6px;}
+.brand>div{min-width:0;} .brand-symbol{flex-shrink:0;border-radius:8px;}
+.auth-box .brand{padding-inline:0;gap:14px;} .auth-box .brand h1{font-size:23px;max-width:220px;}
+.auth-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted-foreground);font-size:11px;margin:20px 0;}
+.auth-divider::before,.auth-divider::after{content:'';height:1px;background:var(--border);flex:1;}
 .nav-label{font-size:10px;opacity:.45;padding:24px 14px 10px;}
 .nav-link {display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:6px;font-size:13px;margin:3px 0;transition:background .2s;}
 .nav-link:hover{background:color-mix(in oklch,var(--nav-foreground) 7%,transparent);}

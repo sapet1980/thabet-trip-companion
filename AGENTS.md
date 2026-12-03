@@ -35,3 +35,7 @@ use the editor.
 - Separate booking status from payment status and serialize final seat approvals in the database to prevent double bookings.
 - Store roles in user_roles, and grant the owner role only after verifying the designated email through the Auth server.
 - Keep transport feature logic under src/features/transport and share the semantic styling in src/styles.css to keep Arabic screens consistent.
+- Implement the approved web platform with TanStack Start and Lovable Cloud, not an embedded Python or Flutter project, because preview and hosting require this stack.
+- Keep the public entry as account sign-in; existing sample workspaces must remain explicitly demonstrative and never populate authenticated records.
+- Use email invitations for new company accounts and keep login email immutable in ordinary company edits, because identity changes require a separate verified workflow.
+- Enforce suspended-company read denial in RLS and workspace functions, because disabling login alone does not revoke existing sessions.
