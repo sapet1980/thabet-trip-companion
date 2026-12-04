@@ -1,10 +1,10 @@
 # Thabet Comfort Trip roadmap
 
 ## Current increment — web foundation
-- [ ] Apply the new identity across the existing pages and metadata.
-- [ ] Harden authenticated workspace access and company account management.
-- [ ] Verify signed-in access, denied access, and company isolation.
-- [ ] Document the supported architecture and staged delivery scope.
+- [x] Apply the new identity across the existing pages and metadata.
+- [x] Harden authenticated workspace access and company account management.
+- [x] Verify signed-in access, denied access, and company isolation.
+- [x] Document the supported architecture and staged delivery scope.
 
 ## Subsequent delivery phases
 1. Complete users, configurable roles, permissions and scoped staff access.
