@@ -1,6 +1,11 @@
 # Thabet Comfort Trip roadmap
 
-## Current increment — web foundation
+## Current increment — public introduction
+- [x] Add a public Arabic introduction page for tourism and transport companies.
+- [x] Store demo requests securely and verify the full submission flow.
+- [x] Keep the existing sign-in experience unchanged.
+
+## Web foundation
 - [x] Apply the new identity across the existing pages and metadata.
 - [x] Harden authenticated workspace access and company account management.
 - [x] Verify signed-in access, denied access, and company isolation.

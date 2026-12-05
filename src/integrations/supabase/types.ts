@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      demo_requests: {
+        Row: {
+          company_name: string
+          contact_name: string
+          created_at: string
+          email: string
+          fleet_size: string
+          id: string
+          message: string
+          phone: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_name: string
+          contact_name: string
+          created_at?: string
+          email: string
+          fleet_size?: string
+          id?: string
+          message?: string
+          phone?: string
+        }
+        Update: {
+          company_name?: string
+          contact_name?: string
+          created_at?: string
+          email?: string
+          fleet_size?: string
+          id?: string
+          message?: string
+          phone?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
