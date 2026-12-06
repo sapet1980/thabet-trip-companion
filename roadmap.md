@@ -5,11 +5,12 @@
 - [x] Add vehicle types, specifications and configurable interactive 2D seating.
 - [x] Verify saved vehicles and seat layouts on desktop and mobile.
 
-## Next increment — trips, tickets and the money manifest
-- [ ] Record every trip with its own date and its own vehicle.
-- [ ] Issue each reservation a printable ticket carrying a QR code and the booked seat numbers.
-- [ ] Show a finished trip as a manifest listing who paid and who still owes.
-- [ ] Keep booking status and payment status separate, and serialize seat approval in the database.
+## Current increment — trips, tickets and the money manifest
+- [x] Record every trip with its own date and its own vehicle.
+- [x] Issue each reservation a printable ticket carrying a QR code and the booked seat numbers.
+- [x] Show a finished trip as a manifest listing who paid and who still owes.
+- [x] Keep booking status and payment status separate, and serialize seat approval in the database.
+- [ ] Verify booking, tickets and payments in the browser once the owner account is activated.
 
 ## Current increment — public introduction
 - [x] Add a public Arabic introduction page for tourism and transport companies.

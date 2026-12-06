@@ -41,3 +41,4 @@ use the editor.
 - Enforce suspended-company read denial in RLS and workspace functions, because disabling login alone does not revoke existing sessions.
 - Keep fleet mutations in authenticated transport server functions with admin-only RLS, because vehicle configuration is administrative data.
 - Persist vehicle seating as capacity, aisle layout and unavailable seat numbers; derive 2D rows from that configuration, because a vehicle preview must never create trip reservations.
+- Create trip bookings and payments only through the book_trip_seats and record_booking_payment database functions, because they share the seat advisory lock and cap payments at the booking total.
