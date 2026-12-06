@@ -1,5 +1,10 @@
 # Thabet Comfort Trip roadmap
 
+## Current increment — fleet and 2D seats
+- [ ] Add secure vehicle storage and administrator create/edit controls.
+- [ ] Add vehicle types, specifications and configurable interactive 2D seating.
+- [ ] Verify saved vehicles and seat layouts on desktop and mobile.
+
 ## Current increment — public introduction
 - [x] Add a public Arabic introduction page for tourism and transport companies.
 - [x] Store demo requests securely and verify the full submission flow.

@@ -215,6 +215,58 @@ export type Database = {
         }
         Relationships: []
       }
+      transport_vehicles: {
+        Row: {
+          ac: boolean
+          active: boolean
+          capacity: number
+          created_at: string
+          disabled_seats: number[]
+          id: string
+          layout: string
+          model: string
+          name: string
+          owner: string
+          plate: string
+          type: string
+          wifi: boolean
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          ac?: boolean
+          active?: boolean
+          capacity: number
+          created_at?: string
+          disabled_seats?: number[]
+          id?: string
+          layout?: string
+          model?: string
+          name: string
+          owner?: string
+          plate: string
+          type: string
+          wifi?: boolean
+          year?: number
+        }
+        Update: {
+          ac?: boolean
+          active?: boolean
+          capacity?: number
+          created_at?: string
+          disabled_seats?: number[]
+          id?: string
+          layout?: string
+          model?: string
+          name?: string
+          owner?: string
+          plate?: string
+          type?: string
+          wifi?: boolean
+          year?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

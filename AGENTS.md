@@ -39,3 +39,5 @@ use the editor.
 - Keep the public entry as account sign-in; existing sample workspaces must remain explicitly demonstrative and never populate authenticated records.
 - Use email invitations for new company accounts and keep login email immutable in ordinary company edits, because identity changes require a separate verified workflow.
 - Enforce suspended-company read denial in RLS and workspace functions, because disabling login alone does not revoke existing sessions.
+- Keep fleet mutations in authenticated transport server functions with admin-only RLS, because vehicle configuration is administrative data.
+- Persist vehicle seating as capacity, aisle layout and unavailable seat numbers; derive 2D rows from that configuration, because a vehicle preview must never create trip reservations.

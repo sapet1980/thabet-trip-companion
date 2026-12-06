@@ -4,15 +4,16 @@ import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { canAccessWorkspace, assertCompanyEmailUnchanged } from './access';
 import { OWNER_EMAIL, isTrustedOrigin } from './identity';
+import type { Vehicle } from './fleet-model';
 const companySchema=z.object({id:z.string().uuid().optional(),name:z.string().trim().min(2).max(100),manager:z.string().max(100),username:z.string().regex(/^[a-zA-Z0-9_.-]{3,40}$/),email:z.email(),phone:z.string().max(30),address:z.string().max(250),tax:z.string().max(50),creditLimit:z.number().min(0).max(10000000),active:z.boolean(),payment:z.enum(['both','instant','deferred']),origin:z.string().max(300).optional()});
 export const getWorkspace = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  const {data:admin,error:roleError}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
  if(roleError)throw new Error('تعذر التحقق من صلاحيات الحساب');
- const [c,b]=await Promise.all([context.supabase.from('transport_companies').select('*').order('created_at',{ascending:false}),context.supabase.from('transport_bookings').select('*').order('created_at',{ascending:false})]);
- if(c.error||b.error)throw new Error('تعذر تحميل البيانات');
+ const [c,b,v]=await Promise.all([context.supabase.from('transport_companies').select('*').order('created_at',{ascending:false}),context.supabase.from('transport_bookings').select('*').order('created_at',{ascending:false}),context.supabase.from('transport_vehicles').select('*').order('created_at',{ascending:false})]);
+ if(c.error||b.error||v.error)throw new Error('تعذر تحميل البيانات');
  const {data:companyRole,error:companyRoleError}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'company'});
  if(companyRoleError||!canAccessWorkspace(Boolean(admin),Boolean(companyRole),c.data??[]))throw new Error('الحساب موقوف أو لم يتم تعيين صلاحيات له؛ تواصل مع الإدارة');
- return {admin:!!admin,companies:(c.data??[]).map(r=>({id:r.id,name:r.name,manager:r.manager,username:r.username,email:r.email,phone:r.phone,address:r.address,tax:r.tax,creditLimit:Number(r.credit_limit),active:r.active,payment:r.payment as 'both'|'instant'|'deferred'})),bookings:(b.data??[]).map(r=>({id:r.code,dbId:r.id,companyId:r.company_id,trip:r.trip,bus:r.bus,seats:r.seats,total:Number(r.total),paid:Number(r.paid),status:r.status as 'pending'|'confirmed'|'rejected'|'cancelled',method:r.method as 'instant'|'deferred',due:r.due??'',date:r.travel_date}))};
+ return {admin:!!admin,vehicles:(v.data??[]).map(r=>({id:r.id,name:r.name,plate:r.plate,type:r.type as Vehicle['type'],model:r.model,year:r.year,owner:r.owner,capacity:r.capacity,layout:r.layout as Vehicle['layout'],disabledSeats:r.disabled_seats,ac:r.ac,wifi:r.wifi,active:r.active})),companies:(c.data??[]).map(r=>({id:r.id,name:r.name,manager:r.manager,username:r.username,email:r.email,phone:r.phone,address:r.address,tax:r.tax,creditLimit:Number(r.credit_limit),active:r.active,payment:r.payment as 'both'|'instant'|'deferred'})),bookings:(b.data??[]).map(r=>({id:r.code,dbId:r.id,companyId:r.company_id,trip:r.trip,bus:r.bus,seats:r.seats,total:Number(r.total),paid:Number(r.paid),status:r.status as 'pending'|'confirmed'|'rejected'|'cancelled',method:r.method as 'instant'|'deferred',due:r.due??'',date:r.travel_date}))};
 });
 export const saveCompany = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(companySchema).handler(async({data,context})=>{
  const {data:admin}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(!admin)throw new Error('غير مصرح');
