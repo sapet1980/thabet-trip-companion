@@ -119,11 +119,14 @@ export type Database = {
           id: string
           method: string
           paid: number
+          passenger: string
           seats: number[]
           status: string
+          ticket_code: string
           total: number
           travel_date: string
           trip: string
+          trip_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -135,11 +138,14 @@ export type Database = {
           id?: string
           method: string
           paid?: number
+          passenger?: string
           seats: number[]
           status?: string
+          ticket_code?: string
           total: number
           travel_date: string
           trip: string
+          trip_id?: string | null
         }
         Update: {
           bus?: string
@@ -150,11 +156,14 @@ export type Database = {
           id?: string
           method?: string
           paid?: number
+          passenger?: string
           seats?: number[]
           status?: string
+          ticket_code?: string
           total?: number
           travel_date?: string
           trip?: string
+          trip_id?: string | null
         }
         Relationships: [
           {
@@ -162,6 +171,13 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "transport_companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transport_bookings_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "transport_trips"
             referencedColumns: ["id"]
           },
         ]
@@ -214,6 +230,48 @@ export type Database = {
           username?: string
         }
         Relationships: []
+      }
+      transport_trips: {
+        Row: {
+          active: boolean
+          created_at: string
+          depart_time: string
+          id: string
+          price: number
+          route: string
+          travel_date: string
+          vehicle_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          depart_time?: string
+          id?: string
+          price: number
+          route: string
+          travel_date: string
+          vehicle_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          depart_time?: string
+          id?: string
+          price?: number
+          route?: string
+          travel_date?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transport_trips_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "transport_vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       transport_vehicles: {
         Row: {
@@ -291,6 +349,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      book_trip_seats: {
+        Args: {
+          _company_id: string
+          _method: string
+          _passenger: string
+          _seats: number[]
+          _trip_id: string
+        }
+        Returns: string
+      }
       decide_transport_booking: {
         Args: { _accept: boolean; _id: string }
         Returns: undefined
@@ -301,6 +369,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      record_booking_payment: {
+        Args: { _amount: number; _id: string }
+        Returns: undefined
       }
     }
     Enums: {

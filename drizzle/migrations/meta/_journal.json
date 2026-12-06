@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796584359483,
+      "tag": "0000_trips_tickets_manifest",
+      "breakpoints": true
+    }
+  ]
 }

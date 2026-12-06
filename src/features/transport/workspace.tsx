@@ -6,7 +6,9 @@ import {toast} from 'sonner';
 import {companies as demoCompanies,bookings as demoBookings,decideBooking,type Company,type Booking} from './model';
 import {saveCompany,decide} from './server.functions';
 import {demoVehicles,type Vehicle} from './fleet-model';
-type State={vehicles:Vehicle[];companies:Company[];bookings:(Booking & {dbId?:string})[];admin:boolean};
+import type {Trip} from './trips-model';
+export type LiveBooking=Booking & {dbId?:string;tripId?:string;passenger?:string;ticketCode?:string};
+type State={vehicles:Vehicle[];companies:Company[];bookings:LiveBooking[];admin:boolean;trips?:Trip[]};
 type Workspace=State & {demo:boolean;updateCompany:(c:Company,password?:string)=>Promise<void>;decideRequest:(id:string,accept:boolean)=>Promise<void>;addBooking:(b:Booking)=>void};
 const WorkspaceContext=createContext<Workspace|null>(null);
 export function WorkspaceProvider({children,initial}:{children:ReactNode;initial?:State}){
