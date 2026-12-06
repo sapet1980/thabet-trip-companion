@@ -1,9 +1,15 @@
 # Thabet Comfort Trip roadmap
 
 ## Current increment — fleet and 2D seats
-- [ ] Add secure vehicle storage and administrator create/edit controls.
-- [ ] Add vehicle types, specifications and configurable interactive 2D seating.
-- [ ] Verify saved vehicles and seat layouts on desktop and mobile.
+- [x] Add secure vehicle storage and administrator create/edit controls.
+- [x] Add vehicle types, specifications and configurable interactive 2D seating.
+- [x] Verify saved vehicles and seat layouts on desktop and mobile.
+
+## Next increment — trips, tickets and the money manifest
+- [ ] Record every trip with its own date and its own vehicle.
+- [ ] Issue each reservation a printable ticket carrying a QR code and the booked seat numbers.
+- [ ] Show a finished trip as a manifest listing who paid and who still owes.
+- [ ] Keep booking status and payment status separate, and serialize seat approval in the database.
 
 ## Current increment — public introduction
 - [x] Add a public Arabic introduction page for tourism and transport companies.
