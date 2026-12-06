@@ -1,34 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1796227399712,
-      "tag": "0000_transport_accounts_foundation",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1796270692567,
-      "tag": "0001_harden_transport_account_access",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1796442979005,
-      "tag": "0002_create_demo_requests",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1796544519965,
-      "tag": "0003_transport_vehicles",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
