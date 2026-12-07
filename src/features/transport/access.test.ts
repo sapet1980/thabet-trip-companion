@@ -23,12 +23,18 @@ describe('Account access', () => {
     expect(() => assertCompanyPhoneUnchanged('+201012345678', '+201011111111')).toThrow();
   });
   it('accepts the published app for activation links', () => {
-    expect(isTrustedOrigin('https://route-reserve-ops.lovable.app')).toBe(true);
+    expect(isTrustedOrigin('https://thabet-trip-companion.lovable.app')).toBe(true);
+  });
+  it('accepts this project preview for activation links', () => {
+    expect(isTrustedOrigin('https://id-preview--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app')).toBe(true);
+  });
+  it('rejects the old remixed-from project', () => {
+    expect(isTrustedOrigin('https://route-reserve-ops.lovable.app')).toBe(false);
   });
   it('rejects external activation destinations', () => {
-    expect(isTrustedOrigin('https://route-reserve-ops.lovable.app.attacker.example')).toBe(false);
+    expect(isTrustedOrigin('https://thabet-trip-companion.lovable.app.attacker.example')).toBe(false);
   });
   it('rejects insecure production activation destinations', () => {
-    expect(isTrustedOrigin('http://route-reserve-ops.lovable.app')).toBe(false);
+    expect(isTrustedOrigin('http://thabet-trip-companion.lovable.app')).toBe(false);
   });
 });

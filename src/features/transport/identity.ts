@@ -7,11 +7,11 @@ export function isTrustedOrigin(value: string) {
     return url.origin === value && (
       (url.hostname === 'localhost' && url.protocol === 'http:') ||
       (url.protocol === 'https:' && [
-        'route-reserve-ops.lovable.app',
-        'id-preview--0acde872-e90c-47aa-ab61-81f222d7e839.lovable.app',
-        '0acde872-e90c-47aa-ab61-81f222d7e839.lovable.app',
-        'project--0acde872-e90c-47aa-ab61-81f222d7e839.lovable.app',
-        'project--0acde872-e90c-47aa-ab61-81f222d7e839-dev.lovable.app',
+        'thabet-trip-companion.lovable.app',
+        'id-preview--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app',
+        '931480bd-47df-4153-a5fe-19047e2a149f.lovable.app',
+        'project--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app',
+        'project--931480bd-47df-4153-a5fe-19047e2a149f-dev.lovable.app',
       ].includes(url.hostname))
     );
   } catch {
