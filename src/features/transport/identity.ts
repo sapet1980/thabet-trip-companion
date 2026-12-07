@@ -16,7 +16,7 @@ export function isTrustedOrigin(value: string) {
         'project--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app',
         'project--931480bd-47df-4153-a5fe-19047e2a149f-dev.lovable.app',
       ].includes(url.hostname)) ||
-      (url.protocol === 'https:' && (url.hostname.endsWith('.lovable.app') || url.hostname.endsWith('.lovableproject.com')) && url.hostname.split('.')[0].includes(PROJECT_ID))
+      (url.protocol === 'https:' && (url.hostname.endsWith('.lovable.app') || url.hostname.endsWith('.lovableproject.com')) && (url.hostname.split('.')[0] ?? '').includes(PROJECT_ID))
     );
   } catch {
     return false;
