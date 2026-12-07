@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { canAccessWorkspace, assertCompanyEmailUnchanged, assertCompanyPhoneUnchanged } from './access';
-import { OWNER_EMAIL, isTrustedOrigin } from './identity';
+import { OWNER_EMAIL, PUBLISHED_ORIGIN, isTrustedOrigin } from './identity';
 import { companyUsername, isPhoneIdentifier, normalizeCompanyPhone } from './company-contact';
 import type { Vehicle } from './fleet-model';
 const companySchema=z.object({id:z.string().uuid().optional(),name:z.string().trim().min(2).max(100),manager:z.string().max(100),username:z.string().max(40).optional(),email:z.union([z.email(),z.literal('')]),phone:z.string().max(30),address:z.string().max(250),tax:z.string().max(50),creditLimit:z.number().min(0).max(10000000),active:z.boolean(),payment:z.enum(['both','instant','deferred']),contactMethod:z.enum(['email','phone']).optional(),password:z.string().min(8).max(128).optional(),origin:z.string().max(300).optional()});
@@ -71,7 +71,7 @@ export const inviteOwner = createServerFn({method:'POST'}).inputValidator(z.obje
  const url=new URL(data.origin);
  if(!isTrustedOrigin(data.origin))throw new Error('عنوان غير معتمد');
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
- const {error}=await supabaseAdmin.auth.admin.inviteUserByEmail(OWNER_EMAIL,{redirectTo:`${url.origin}/reset-password`});
+ const {error}=await supabaseAdmin.auth.admin.inviteUserByEmail(OWNER_EMAIL,{redirectTo:`${origin}/reset-password`});
  if(error)throw new Error('تعذر إرسال دعوة جديدة؛ إذا سبق تفعيل الحساب، استخدم استعادة كلمة المرور');
  return {ok:true};
 });

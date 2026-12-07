@@ -28,6 +28,9 @@ describe('Account access', () => {
   it('accepts this project preview for activation links', () => {
     expect(isTrustedOrigin('https://id-preview--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app')).toBe(true);
   });
+  it('accepts the editor preview of this project', () => {
+    expect(isTrustedOrigin('https://931480bd-47df-4153-a5fe-19047e2a149f.lovableproject.com')).toBe(true);
+  });
   it('rejects the old remixed-from project', () => {
     expect(isTrustedOrigin('https://route-reserve-ops.lovable.app')).toBe(false);
   });
