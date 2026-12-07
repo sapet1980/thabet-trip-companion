@@ -9,6 +9,7 @@ import type { CompanyContactMethod } from './company-contact';
 
 export function CompanyForm({ value, onClose }: { value: Company | null | false; onClose: () => void }) {
   const ws = useWorkspace();
+  const current = value === false ? null : value;
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<CompanyContactMethod>(value?.phone && !value.email ? 'phone' : 'email');
 
