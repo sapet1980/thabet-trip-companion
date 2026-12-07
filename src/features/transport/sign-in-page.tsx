@@ -67,7 +67,7 @@ export function SignInPage() {
     {signedIn && !forgot && <Button className="w-full mb-5" disabled={busy} onClick={() => run(openWorkspace)}><LogIn />فتح مساحة العمل</Button>}
     <form onSubmit={submit}>
       {forgot ? <label className="form-field">البريد الإلكتروني<input className="filter-input" name="email" type="email" required maxLength={255} autoComplete="email" dir="ltr" /></label> : <>
-        <label className="form-field">اسم المستخدم أو البريد الإلكتروني<input className="filter-input" name="identifier" required maxLength={255} autoComplete="username" dir="ltr" /></label>
+        <label className="form-field">الموبايل أو البريد الإلكتروني أو اسم المستخدم<input className="filter-input" name="identifier" required maxLength={255} autoComplete="username" dir="ltr" /></label>
         <label className="form-field">كلمة المرور<input className="filter-input" name="password" type="password" required maxLength={128} autoComplete="current-password" dir="ltr" /></label>
       </>}
       {error && <div role="alert" className="auth-error">{error}</div>}

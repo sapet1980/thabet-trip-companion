@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertCompanyEmailUnchanged, canAccessWorkspace } from './access';
+import { assertCompanyEmailUnchanged, assertCompanyPhoneUnchanged, canAccessWorkspace } from './access';
 import { isTrustedOrigin } from './identity';
 
 describe('Account access', () => {
@@ -17,6 +17,10 @@ describe('Account access', () => {
   });
   it('prevents editing contact email from breaking login identity', () => {
     expect(() => assertCompanyEmailUnchanged('company@example.com', 'other@example.com')).toThrow();
+  });
+  it('prevents editing a login phone while accepting equivalent formatting', () => {
+    expect(() => assertCompanyPhoneUnchanged('+201012345678', '01012345678')).not.toThrow();
+    expect(() => assertCompanyPhoneUnchanged('+201012345678', '+201011111111')).toThrow();
   });
   it('accepts the published app for activation links', () => {
     expect(isTrustedOrigin('https://route-reserve-ops.lovable.app')).toBe(true);

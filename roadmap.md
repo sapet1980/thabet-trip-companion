@@ -10,7 +10,17 @@
 - [x] Issue each reservation a printable ticket carrying a QR code and the booked seat numbers.
 - [x] Show a finished trip as a manifest listing who paid and who still owes.
 - [x] Keep booking status and payment status separate, and serialize seat approval in the database.
-- [ ] Verify booking, tickets and payments in the browser once the owner account is activated.
+- [x] Verify booking, tickets and payments in the browser with an isolated administrator test account.
+
+## Current increment — simple company accounts
+- [ ] Simplify adding a tourism company to its essential details.
+- [ ] Allow account access by either mobile number or email address.
+- [ ] Verify the simplified creation and sign-in flows for both contact methods.
+
+## Current increment — company staff permissions
+- [ ] Let a company manager create staff access with per-employee permissions.
+- [ ] Enforce each employee's permitted views and booking actions on the server and in the interface.
+- [ ] Keep company data isolated across companies and verify allowed and denied actions.
 
 ## Current increment — public introduction
 - [x] Add a public Arabic introduction page for tourism and transport companies.
