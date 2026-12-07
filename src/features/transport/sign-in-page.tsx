@@ -79,6 +79,7 @@ export function SignInPage() {
       <Button variant="outline" disabled={busy} onClick={() => social('google')}><LogIn />Google</Button>
       <Button variant="outline" disabled={busy} onClick={() => social('lovable')}><LogIn />Lovable</Button>
     </div></>}
+    {!forgot && <Button asChild className="w-full mt-3" variant="secondary"><Link to="/fleet"><Bus />دخول تجريبي سريع</Link></Button>}
     <div className="border-t border-border pt-5 mt-6"><Button className="w-full" variant="outline" disabled={busy} onClick={() => run(async () => {
       await invite({ data: { origin: window.location.origin } });
       setNotice('أُرسلت دعوة التفعيل إلى البريد المخصص للمدير الرئيسي.');
