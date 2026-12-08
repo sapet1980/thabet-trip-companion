@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { canAccessWorkspace, assertCompanyEmailUnchanged, assertCompanyPhoneUnchanged } from './access';
-import { OWNER_EMAIL, isTrustedOrigin, ownerActivationOrigin } from './identity';
+import { OWNER_EMAIL, ownerActivationOrigin } from './identity';
 import { companyUsername, isPhoneIdentifier, normalizeCompanyPhone } from './company-contact';
 import type { Vehicle } from './fleet-model';
 const companySchema=z.object({id:z.string().uuid().optional(),name:z.string().trim().min(2).max(100),manager:z.string().max(100),username:z.string().max(40).optional(),email:z.union([z.email(),z.literal('')]),phone:z.string().max(30),address:z.string().max(250),tax:z.string().max(50),creditLimit:z.number().min(0).max(10000000),active:z.boolean(),payment:z.enum(['both','instant','deferred']),contactMethod:z.enum(['email','phone']).optional(),password:z.string().min(8).max(128).optional(),origin:z.string().max(300).optional()});
@@ -21,7 +21,7 @@ export const saveCompany = createServerFn({method:'POST'}).middleware([requireSu
  const email=data.email.trim().toLowerCase();const phone=data.phone?normalizeCompanyPhone(data.phone):'';
  const row={name:data.name,manager:data.manager,email,phone,address:data.address,tax:data.tax,credit_limit:data.creditLimit,active:data.active,payment:data.payment};
  if(data.id){const {data:current,error:readError}=await context.supabase.from('transport_companies').select('email,phone,username').eq('id',data.id).single();if(readError||!current)throw new Error('الشركة غير موجودة');assertCompanyEmailUnchanged(current.email,email);assertCompanyPhoneUnchanged(current.phone,phone);const {error}=await context.supabase.from('transport_companies').update({...row,username:(data.username||current.username).toLowerCase()}).eq('id',data.id);if(error)throw new Error('تعذر تحديث الشركة');return;}
- if(!data.origin||!isTrustedOrigin(data.origin))throw new Error('عنوان التفعيل غير معتمد');
+ const activationOrigin=ownerActivationOrigin(data.origin??'');
  const method=data.contactMethod??(phone?'phone':'email');
  if(method==='email'&&!email)throw new Error('اكتب البريد الإلكتروني للشركة');
  if(method==='phone'&&(!phone||!data.password))throw new Error('اكتب رقم الموبايل وكلمة سر من ٨ أحرف على الأقل');
@@ -32,7 +32,7 @@ export const saveCompany = createServerFn({method:'POST'}).middleware([requireSu
   if(error||!created.user)throw new Error('تعذر إنشاء الحساب؛ تحقق من عدم تكرار رقم الموبايل');
   userId=created.user.id;
  }else{
-  const {data:created,error}=await supabaseAdmin.auth.admin.inviteUserByEmail(email,{redirectTo:`${data.origin}/reset-password`});
+  const {data:created,error}=await supabaseAdmin.auth.admin.inviteUserByEmail(email,{redirectTo:`${activationOrigin}/reset-password`});
   if(error||!created.user)throw new Error('تعذر إنشاء الحساب؛ تحقق من عدم تكرار البريد');
   userId=created.user.id;
  }
