@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assertCompanyEmailUnchanged, assertCompanyPhoneUnchanged, canAccessWorkspace } from './access';
-import { isTrustedOrigin } from './identity';
+import { isTrustedOrigin, ownerActivationOrigin } from './identity';
 
 describe('Account access', () => {
   it('allows administrator access without a company', () => {
@@ -39,5 +39,13 @@ describe('Account access', () => {
   });
   it('rejects insecure production activation destinations', () => {
     expect(isTrustedOrigin('http://thabet-trip-companion.lovable.app')).toBe(false);
+  });
+});
+describe('Owner activation link', () => {
+  it('returns to the editor preview when activation starts there', () => {
+    expect(ownerActivationOrigin('https://id-preview--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app')).toBe('https://id-preview--931480bd-47df-4153-a5fe-19047e2a149f.lovable.app');
+  });
+  it('sends unknown addresses to the published app instead of trusting them', () => {
+    expect(ownerActivationOrigin('https://evil.example.com')).toBe('https://thabet-trip-companion.lovable.app');
   });
 });

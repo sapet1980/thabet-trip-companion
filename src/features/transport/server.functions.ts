@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { canAccessWorkspace, assertCompanyEmailUnchanged, assertCompanyPhoneUnchanged } from './access';
-import { OWNER_EMAIL, PUBLISHED_ORIGIN, isTrustedOrigin } from './identity';
+import { OWNER_EMAIL, isTrustedOrigin, ownerActivationOrigin } from './identity';
 import { companyUsername, isPhoneIdentifier, normalizeCompanyPhone } from './company-contact';
 import type { Vehicle } from './fleet-model';
 const companySchema=z.object({id:z.string().uuid().optional(),name:z.string().trim().min(2).max(100),manager:z.string().max(100),username:z.string().max(40).optional(),email:z.union([z.email(),z.literal('')]),phone:z.string().max(30),address:z.string().max(250),tax:z.string().max(50),creditLimit:z.number().min(0).max(10000000),active:z.boolean(),payment:z.enum(['both','instant','deferred']),contactMethod:z.enum(['email','phone']).optional(),password:z.string().min(8).max(128).optional(),origin:z.string().max(300).optional()});
@@ -68,10 +68,14 @@ export const claimOwner = createServerFn({method:'POST'}).middleware([requireSup
  const {error:roleError}=await supabaseAdmin.from('user_roles').upsert({user_id:context.userId,role:'admin'},{onConflict:'user_id,role'});if(roleError)throw new Error('تعذر تفعيل الإدارة');
 });
 export const inviteOwner = createServerFn({method:'POST'}).inputValidator(z.object({origin:z.url()})).handler(async({data})=>{
- const url=new URL(data.origin);
- if(!isTrustedOrigin(data.origin))throw new Error('عنوان غير معتمد');
+ const redirectTo=`${ownerActivationOrigin(data.origin)}/reset-password`;
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
- const {error}=await supabaseAdmin.auth.admin.inviteUserByEmail(OWNER_EMAIL,{redirectTo:`${origin}/reset-password`});
- if(error)throw new Error('تعذر إرسال دعوة جديدة؛ إذا سبق تفعيل الحساب، استخدم استعادة كلمة المرور');
+ const {error}=await supabaseAdmin.auth.admin.inviteUserByEmail(OWNER_EMAIL,{redirectTo});
+ if(error){
+  const key=process.env['SUPABASE_PUBLISHABLE_KEY'];const url=process.env['SUPABASE_URL'];if(!key||!url)throw new Error('الخدمة غير متاحة');
+  const auth=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);if(key.startsWith('sb_')&&h.get('Authorization')===`Bearer ${key}`)h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
+  const {error:resetError}=await auth.auth.resetPasswordForEmail(OWNER_EMAIL,{redirectTo});
+  if(resetError){console.error('owner activation failed',resetError.message);throw new Error('تعذر إرسال رابط التفعيل الآن؛ انتظر دقيقة ثم حاول مرة أخرى، أو ادخل بزر Google');}
+ }
  return {ok:true};
 });

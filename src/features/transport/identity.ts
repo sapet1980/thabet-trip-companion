@@ -22,3 +22,7 @@ export function isTrustedOrigin(value: string) {
     return false;
   }
 }
+/** Where the owner's activation link returns: the caller's own address when it belongs to this project, otherwise the published app. */
+export function ownerActivationOrigin(value: string) {
+  return isTrustedOrigin(value) ? new URL(value).origin : PUBLISHED_ORIGIN;
+}

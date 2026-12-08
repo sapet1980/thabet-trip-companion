@@ -12,6 +12,11 @@
 - [x] Keep booking status and payment status separate, and serialize seat approval in the database.
 - [x] Verify booking, tickets and payments in the browser with an isolated administrator test account.
 
+## Current increment — owner account
+- [x] Fix owner activation so an existing owner account receives a password-setup link.
+- [x] Verify owner sign-in reaches the administrator dashboard and signed-out access is blocked.
+- [ ] Confirm the owner receives the activation email (needs a configured email sender).
+
 ## Current increment — simple company accounts
 - [ ] Simplify adding a tourism company to its essential details.
 - [ ] Allow account access by either mobile number or email address.
